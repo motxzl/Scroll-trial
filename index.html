@@ -138,7 +138,8 @@
       .section-head { align-items: start; flex-direction: column; margin-bottom: 34px; }
       .section-note { max-width: 300px; }
       .videos, .process, .shorts { padding-block: 88px; }
-      .videos { min-height: auto; }\n      .video-viewport { position: static; overflow: visible; }
+      .videos { min-height: auto; }
+      .video-viewport { position: static; overflow: visible; }
       .video-track { overflow-x: auto; padding: 0 20px 20px; margin-inline: -20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .video-track::-webkit-scrollbar { display: none; }
       .video-card { flex-basis: 70vw; scroll-snap-align: start; }
@@ -408,9 +409,11 @@
           const rect = subscribeButton.getBoundingClientRect();
           const dx = (event.clientX - rect.left - rect.width / 2) * .12;
           const dy = (event.clientY - rect.top - rect.height / 2) * .12;
-          subscribeButton.style.setProperty("--mag-x", dx + "px");\n          subscribeButton.style.setProperty("--mag-y", dy + "px");
+          subscribeButton.style.setProperty("--mag-x", dx + "px");
+          subscribeButton.style.setProperty("--mag-y", dy + "px");
         });
-        subscribeButton.addEventListener("pointerleave", () => { subscribeButton.style.setProperty("--mag-x", "0px");\n          subscribeButton.style.setProperty("--mag-y", "0px"); });
+        subscribeButton.addEventListener("pointerleave", () => { subscribeButton.style.setProperty("--mag-x", "0px");
+          subscribeButton.style.setProperty("--mag-y", "0px"); });
       }
     })();
   </script>
