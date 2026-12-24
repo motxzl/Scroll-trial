@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta name="description" content="ZenoMation — ماذا لو؟ قصص خيال علمي بالعربي، مرسومة ومتحركة.">
+  <title>ZenoMation — ماذا لو؟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --text: #F2F2F4;
+      --muted: rgba(242,242,244,.48);
+      --accent: #E0242B;
+      --ease: cubic-bezier(.2,.75,.25,1);
+      --t1: 180ms;
+      --t2: 300ms;
+      --t3: 520ms;
+      --t4: 800ms;
+      --space: 8px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); scrollbar-color: var(--accent) #171719; scrollbar-width: thin; }
+    body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font-family: "Alexandria", sans-serif; -webkit-font-smoothing: antialiased; }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+    ::selection { background: var(--accent); color: white; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .progress-top { position: fixed; z-index: 100; inset: 0 0 auto; height: 2px; background: rgba(224,36,43,.15); }
+    .progress-top span { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: right center; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--muted); font: 500 10px "Sora", sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+    .preloader { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #050506; pointer-events: none; animation: loader-exit var(--t3) var(--ease) 760ms forwards; }
+    .loader-word { direction: ltr; overflow: hidden; font: 800 clamp(28px, 8vw, 88px)/1 "Sora", sans-serif; letter-spacing: -.09em; }
+    .loader-word span { display: inline-block; opacity: 0; transform: translateY(24px); animation: letter-in var(--t2) var(--ease) calc(var(--i) * 48ms) forwards; }
+    @keyframes letter-in { to { opacity: 1; transform: translateY(0); } }
+    @keyframes loader-exit { to { transform: translateY(-102%); } }
+    .hero { min-height: 100svh; min-height: 100vh; position: relative; isolation: isolate; display: flex; align-items: center; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: min(70vw, 780px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); filter: blur(150px); opacity: .16; left: 12%; top: 12%; transform: translate3d(0,0,0); }
+    .hero-inner { width: min(100%, 1600px); margin-inline: auto; padding: 120px 32px 100px; }
+    .hero-kicker { margin-bottom: 22px; }
+    .hero-title { direction: ltr; text-align: center; white-space: nowrap; font: 800 clamp(64px, 15.7vw, 238px)/.86 "Sora", sans-serif; letter-spacing: -.105em; margin: 0 -4vw 34px; transform-origin: center; }
+    .hero-title span { color: var(--accent); }
+    .hero-copy { text-align: center; }
+    .hero-copy h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 700; line-height: 1.3; margin: 0 0 12px; }
+    .hero-copy p { color: rgba(242,242,244,.68); font-size: clamp(13px, 1.5vw, 17px); font-weight: 300; margin: 0; }
+    .scroll-cue { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted); font: 10px "Sora", sans-serif; letter-spacing: .2em; }
+    .scroll-cue i { display: block; width: 1px; height: 38px; background: linear-gradient(var(--accent), transparent); transform-origin: top; animation: cue 1.4s var(--ease) infinite; }
+    @keyframes cue { 0%,100% { opacity: .35; transform: scaleY(.55); } 50% { opacity: 1; transform: scaleY(1); } }
+    .scene { position: relative; isolation: isolate; }
+    .scene-wipe { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: var(--accent); transform: translateY(0); }
+    .scene.is-visible .scene-wipe { transform: translateY(-101%); transition: transform var(--t4) var(--ease); }
+    .manifesto { min-height: 250vh; background: linear-gradient(140deg, #111012, #0A0A0C 45%, #100B0D); }
+    .manifesto-sticky { position: sticky; top: 0; min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    .manifesto-inner { width: min(var(--max), calc(100% - 64px)); padding-block: 100px; }
+    .manifesto-lines { min-height: 330px; display: flex; flex-direction: column; justify-content: center; gap: 24px; margin-top: 44px; }
+    .manifesto-line { margin: 0; font-size: clamp(25px, 5vw, 62px); font-weight: 600; line-height: 1.55; opacity: .12; transform: translateY(24px); transition: transform var(--t3) var(--ease), opacity var(--t3) var(--ease); }
+    .manifesto-line.active { opacity: 1; transform: translateY(0); }
+    .manifesto-line.past { opacity: .3; transform: translateY(0); }
+    .manifesto-line:last-child { color: var(--accent); font-size: clamp(42px, 8vw, 100px); }
+    .videos { padding: 130px 0 110px; background: #0A0A0C; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 54px; }
+    .section-title { margin: 18px 0 0; font-size: clamp(38px, 6vw, 76px); line-height: 1.2; font-weight: 600; }
+    .section-note { color: var(--muted); font-size: 12px; line-height: 1.9; max-width: 230px; }
+    .video-viewport { overflow: hidden; }
+    .video-track { display: flex; gap: 20px; direction: rtl; will-change: transform; }
+    .video-card { flex: 0 0 46vw; max-width: 560px; min-width: 0; cursor: pointer; }
+    .cover { position: relative; overflow: hidden; aspect-ratio: 16/10; background: #191719; border: 1px solid rgba(255,255,255,.08); }
+    .cover img { width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: transform var(--t3) var(--ease), opacity var(--t3) var(--ease); }
+    .video-card:hover .cover img, .short-card:hover img { transform: scale(1.045); opacity: 1; }
+    .cover::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
+    .play-mark { position: absolute; z-index: 1; top: 20px; left: 20px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: rgba(10,10,12,.25); backdrop-filter: blur(8px); font: 14px "Sora", sans-serif; }
+    .video-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 18px; color: var(--muted); font: 11px "IBM Plex Mono", monospace; direction: ltr; }
+    .video-title { margin: 10px 0 0; font-size: clamp(18px, 2.2vw, 27px); font-weight: 500; line-height: 1.55; }
+    .video-progress { height: 1px; margin-top: 48px; background: rgba(255,255,255,.15); overflow: hidden; }
+    .video-progress span { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: right center; }
+    .process { padding: 130px 0 150px; background: #101012; overflow: hidden; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+    .process-card { position: relative; min-height: 310px; padding: 34px 28px; border-top: 1px solid rgba(255,255,255,.2); background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 65%); overflow: hidden; opacity: 0; transform: translateY(34px); transition: opacity var(--t4) var(--ease), transform var(--t4) var(--ease); }
+    .process-card.in { opacity: 1; transform: translateY(0); }
+    .process-number { position: absolute; direction: ltr; top: 10px; left: 12px; color: rgba(242,242,244,.075); font: 700 clamp(90px, 13vw, 170px)/1 "IBM Plex Mono", monospace; letter-spacing: -.1em; }
+    .process-card h3 { position: relative; margin: 150px 0 12px; font-size: clamp(19px, 2vw, 25px); font-weight: 500; }
+    .process-card p { position: relative; margin: 0; color: var(--muted); font-size: 12px; line-height: 2; }
+    .shorts { padding: 130px 0 140px; }
+    .short-track { display: flex; gap: 18px; overflow-x: auto; padding: 4px 0 24px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--accent) #1b1b1d; }
+    .short-card { flex: 0 0 calc((100% - 36px) / 3); min-width: 220px; scroll-snap-align: start; cursor: pointer; }
+    .short-cover { position: relative; overflow: hidden; aspect-ratio: 9/16; background: #181719; }
+    .short-cover img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: transform var(--t3) var(--ease), opacity var(--t3) var(--ease); }
+    .short-cover::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+    .short-caption { position: absolute; z-index: 1; right: 18px; left: 18px; bottom: 20px; font-size: 16px; font-weight: 500; line-height: 1.8; }
+    .short-play { position: absolute; z-index: 2; top: 16px; left: 16px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; font: 13px "Sora", sans-serif; }
+    .subscribe { position: relative; overflow: hidden; padding: 130px 0 140px; background: var(--accent); color: #fff; }
+    .subscribe::before, .subscribe::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; width: 60vw; aspect-ratio: 1; pointer-events: none; }
+    .subscribe::before { left: -20vw; top: -65%; }
+    .subscribe::after { right: -25vw; bottom: -100%; }
+    .subscribe-inner { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+    .subscribe .eyebrow { color: rgba(255,255,255,.7); }
+    .subscribe .eyebrow::before { background: #fff; }
+    .subscribe h2 { max-width: 820px; margin: 30px 0 0; font-size: clamp(40px, 7.5vw, 96px); font-weight: 600; line-height: 1.35; }
+    .subscribe-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 66px; padding: 0 30px; color: var(--text); background: var(--bg); border: 0; cursor: pointer; font-size: 14px; transition: transform var(--t2) var(--ease); transform: translate3d(0,0,0); }
+    .subscribe-btn:hover { transform: scale(1.04); }
+    .subscribe-btn:active { transform: scale(.97); }
+    .subscribe-btn span { font: 18px "Sora", sans-serif; }
+    footer { padding: 48px 0 30px; background: #080809; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-brand { direction: ltr; font: 800 22px "Sora", sans-serif; letter-spacing: -.07em; }
+    .footer-brand span { color: var(--accent); }
+    .footer-links { display: flex; gap: 28px; color: var(--muted); font-size: 11px; }
+    .footer-links a { transition: color var(--t1) var(--ease); }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; color: rgba(242,242,244,.32); font: 10px "IBM Plex Mono", monospace; direction: ltr; }
+    .cursor-dot { position: fixed; z-index: 110; top: 0; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); pointer-events: none; opacity: 0; transform: translate3d(-50%,-50%,0); }
+    @media (hover: hover) and (pointer: fine) {
+      body { cursor: none; }
+      a, button, .video-card, .short-card { cursor: none; }
+      .cursor-dot.visible { opacity: 1; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 40px); }
+      .hero-inner { padding-inline: 12px; }
+      .hero-title { font-size: clamp(58px, 17vw, 128px); margin-inline: -9vw; }
+      .hero-copy h1 { font-size: 38px; }
+      .manifesto { min-height: auto; }
+      .manifesto-sticky { position: relative; min-height: 100svh; }
+      .manifesto-inner { width: calc(100% - 40px); }
+      .manifesto-lines { min-height: 0; gap: 28px; }
+      .manifesto-line { opacity: 1; transform: none; font-size: clamp(24px, 7vw, 38px); }
+      .manifesto-line.past { opacity: .65; }
+      .section-head { align-items: start; flex-direction: column; margin-bottom: 34px; }
+      .section-note { max-width: 300px; }
+      .videos, .process, .shorts { padding-block: 88px; }
+      .video-viewport { overflow: visible; }
+      .video-track { overflow-x: auto; padding: 0 20px 20px; margin-inline: -20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .video-track::-webkit-scrollbar { display: none; }
+      .video-card { flex-basis: 70vw; scroll-snap-align: start; }
+      .video-progress { margin-top: 22px; }
+      .process-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+      .process-card { min-height: 230px; }
+      .process-card h3 { margin-top: 115px; }
+      .process-number { font-size: 120px; }
+      .short-card { flex-basis: 70%; min-width: 0; }
+      .subscribe { padding: 90px 0; }
+      .subscribe-inner { align-items: start; flex-direction: column; }
+      .subscribe h2 { font-size: clamp(42px, 11vw, 64px); }
+      .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; gap: 18px; }
+      .cursor-dot { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .preloader { display: none; }
+      .manifesto, .manifesto-sticky { min-height: auto; }
+      .manifesto-sticky { position: relative; }
+      .manifesto-line, .process-card { opacity: 1; transform: none; }
+      .scene-wipe { display: none; }
+      .hero::before { display: none; }
+      .cursor-dot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-top" aria-hidden="true"><span id="pageProgress"></span></div>
+  <div class="preloader" aria-hidden="true">
+    <div class="loader-word" dir="ltr" aria-label="ZENOMATION">
+      <span style="--i:0">Z</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">O</span><span style="--i:4">M</span><span style="--i:5">A</span><span style="--i:6">T</span><span style="--i:7">I</span><span style="--i:8">O</span><span style="--i:9">N</span>
+    </div>
+  </div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero scene" id="home">
+      <div class="scene-wipe"></div>
+      <div class="hero-inner">
+        <div class="eyebrow hero-kicker wrap">IMAGINE THE IMPOSSIBLE</div>
+        <p class="hero-title" id="heroWord">ZENO<span>MATION</span></p>
+        <div class="hero-copy">
+          <!-- غيّر سطر البطل من هنا -->
+          <h1>ماذا لو؟</h1>
+          <p>قصص خيال علمي بالعربي، مرسومة ومتحركة</p>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO EXPLORE</span><i></i></div>
+    </section>
+
+    <section class="manifesto scene" id="manifesto">
+      <div class="scene-wipe"></div>
+      <div class="manifesto-sticky">
+        <div class="manifesto-inner">
+          <div class="eyebrow">THE IDEA</div>
+          <div class="manifesto-lines" id="manifestoLines">
+            <p class="manifesto-line">كل حاجة بنتخيلها، بنحاول نعرف إيه اللي هيحصل.</p>
+            <p class="manifesto-line">بناخد سؤال واحد، ونقلبه فيلم.</p>
+            <p class="manifesto-line">ماذا لو…؟</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="videos scene" id="videos">
+      <div class="scene-wipe"></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">SELECTED EPISODES</div><h2 class="section-title">حكايات تستاهل تتشاف.</h2></div>
+          <p class="section-note">أسئلة غريبة، احتمالات أبعد، ونهايات ممكن متتوقعهاش.</p>
+        </div>
+      </div>
+      <div class="video-viewport wrap">
+        <div class="video-track" id="videoTrack">
+          <!-- VIDEO 01: بدّل العنوان والمدة والرابط والصورة من بيانات العنصر ده -->
+          <a class="video-card" href="https://www.youtube.com/watch?v=REPLACE_VIDEO_01" target="_blank" rel="noopener" aria-label="شاهد الحلقة الأولى">
+            <div class="cover"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=85" alt="مجرة ونجوم"><span class="play-mark">▶</span></div>
+            <div class="video-meta"><span>EP. 01</span><span>08:42</span></div>
+            <h3 class="video-title">ماذا لو اختفت الجاذبية من الأرض؟</h3>
+          </a>
+          <!-- VIDEO 02: بدّل العنوان والمدة والرابط والصورة من بيانات العنصر ده -->
+          <a class="video-card" href="https://www.youtube.com/watch?v=REPLACE_VIDEO_02" target="_blank" rel="noopener" aria-label="شاهد الحلقة الثانية">
+            <div class="cover"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="محيط وأمواج"><span class="play-mark">▶</span></div>
+            <div class="video-meta"><span>EP. 02</span><span>10:16</span></div>
+            <h3 class="video-title">ماذا لو غطّى المحيط الكوكب كله؟</h3>
+          </a>
+          <!-- VIDEO 03: بدّل العنوان والمدة والرابط والصورة من بيانات العنصر ده -->
+          <a class="video-card" href="https://www.youtube.com/watch?v=REPLACE_VIDEO_03" target="_blank" rel="noopener" aria-label="شاهد الحلقة الثالثة">
+            <div class="cover"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="مدينة ليلية"><span class="play-mark">▶</span></div>
+            <div class="video-meta"><span>EP. 03</span><span>07:58</span></div>
+            <h3 class="video-title">ماذا لو عشنا من غير نوم؟</h3>
+          </a>
+          <!-- VIDEO 04: بدّل العنوان والمدة والرابط والصورة من بيانات العنصر ده -->
+          <a class="video-card" href="https://www.youtube.com/watch?v=REPLACE_VIDEO_04" target="_blank" rel="noopener" aria-label="شاهد الحلقة الرابعة">
+            <div class="cover"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="أفق صحراوي"><span class="play-mark">▶</span></div>
+            <div class="video-meta"><span>EP. 04</span><span>09:31</span></div>
+            <h3 class="video-title">ماذا لو اختفت كل الحدود؟</h3>
+          </a>
+        </div>
+        <div class="video-progress" aria-hidden="true"><span id="videoProgress"></span></div>
+      </div>
+    </section>
+
+    <section class="process scene" id="process">
+      <div class="scene-wipe"></div>
+      <div class="wrap">
+        <div class="eyebrow">FROM QUESTION TO SCREEN</div>
+        <h2 class="section-title">من أول سؤال لآخر فريم.</h2>
+        <div class="process-grid">
+          <article class="process-card"><span class="process-number">01</span><h3>الفكرة والسكريبت</h3><p>بنبدأ بسؤال يفتح ألف احتمال، ونكتب له حكاية مترابطة.</p></article>
+          <article class="process-card"><span class="process-number">02</span><h3>التعليق الصوتي</h3><p>الصوت بيدي لكل مشهد إيقاعه، ولكل تفصيلة معناها.</p></article>
+          <article class="process-card"><span class="process-number">03</span><h3>الأنيميشن والمونتاج</h3><p>بنحوّل الكلام لعالم مرسوم، لقطة ورا لقطة.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shorts scene" id="shorts">
+      <div class="scene-wipe"></div>
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">QUICK CURIOSITIES</div><h2 class="section-title">معلومة في ثواني.</h2></div>
+          <p class="section-note">لقطات سريعة عن حاجات بتحصل حوالينا، وممكن عمرك ما خدت بالك منها.</p>
+        </div>
+        <div class="short-track">
+          <!-- SHORT 01: بدّل الكابشن والرابط والصورة من هنا -->
+          <a class="short-card" href="https://www.youtube.com/shorts/REPLACE_SHORT_01" target="_blank" rel="noopener" aria-label="شاهد المعلومة الأولى">
+            <div class="short-cover"><img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=700&q=85" alt="سماء مليئة بالنجوم"><span class="short-play">▶</span><span class="short-caption">في نجوم بنشوفها دلوقتي… وهي اختفت من زمان.</span></div>
+          </a>
+          <!-- SHORT 02: بدّل الكابشن والرابط والصورة من هنا -->
+          <a class="short-card" href="https://www.youtube.com/shorts/REPLACE_SHORT_02" target="_blank" rel="noopener" aria-label="شاهد المعلومة الثانية">
+            <div class="short-cover"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=85" alt="موجة محيط"><span class="short-play">▶</span><span class="short-caption">أعمق نقطة في المحيط لسه مخبية أسرار كتير.</span></div>
+          </a>
+          <!-- SHORT 03: بدّل الكابشن والرابط والصورة من هنا -->
+          <a class="short-card" href="https://www.youtube.com/shorts/REPLACE_SHORT_03" target="_blank" rel="noopener" aria-label="شاهد المعلومة الثالثة">
+            <div class="short-cover"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="جبال وسط السحاب"><span class="short-play">▶</span><span class="short-caption">في أماكن على الأرض المطر فيها نادر بشكل مذهل.</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe scene" id="subscribe">
+      <div class="scene-wipe"></div>
+      <div class="wrap subscribe-inner">
+        <div><div class="eyebrow">DON'T MISS THE NEXT WHAT IF</div><h2>لو عجبك اللي بتشوفه، اشترك.</h2></div>
+        <a class="subscribe-btn" id="subscribeButton" href="https://www.youtube.com/@ZenoMation" target="_blank" rel="noopener">اشترك في القناة <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="footer-brand" href="#home">ZENO<span>MATION</span></a>
+        <nav class="footer-links" aria-label="روابط التواصل">
+          <!-- CONTACT EMAIL: استبدل البريد التجريبي ببريد التواصل الحقيقي -->
+          <a href="mailto:hello@replace-this-email.com">البريد الإلكتروني</a>
+          <!-- SOCIAL LINKS: استبدل الروابط بروابط حسابات القناة -->
+          <a href="https://www.youtube.com/@ZenoMation" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/REPLACE_HANDLE" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.tiktok.com/@REPLACE_HANDLE" target="_blank" rel="noopener">TikTok</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> ZENOMATION</span><span>MADE OF WHAT IFs.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const pageProgress = document.getElementById("pageProgress");
+      const heroWord = document.getElementById("heroWord");
+      const videoTrack = document.getElementById("videoTrack");
+      const videoProgress = document.getElementById("videoProgress");
+      const manifesto = document.getElementById("manifesto");
+      const manifestoLines = [...document.querySelectorAll(".manifesto-line")];
+      const processCards = [...document.querySelectorAll(".process-card")];
+      const cursorDot = document.getElementById("cursorDot");
+      const subscribeButton = document.getElementById("subscribeButton");
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      let ticking = false;
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+      const updateScroll = () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        pageProgress.style.transform = "scaleX(" + progress + ")";
+        if (!reduceMotion) {
+          const heroFade = clamp(window.scrollY / (window.innerHeight * .72), 0, 1);
+          heroWord.style.transform = "scale(" + (1 - heroFade * .12) + ")";
+          heroWord.style.opacity = String(1 - heroFade * .9);
+        }
+        if (window.innerWidth > 760 && !reduceMotion) {
+          const rect = manifesto.getBoundingClientRect();
+          const travel = manifesto.offsetHeight - window.innerHeight;
+          const p = clamp(-rect.top / Math.max(1, travel), 0, 1);
+          const active = Math.min(2, Math.floor(p * 3.01));
+          manifestoLines.forEach((line, i) => {
+            line.classList.toggle("active", i === active);
+            line.classList.toggle("past", i < active);
+          });
+        }
+        if (window.innerWidth > 760 && !reduceMotion) {
+          const section = document.getElementById("videos");
+          const rect = section.getBoundingClientRect();
+          const distance = Math.max(1, section.offsetHeight - window.innerHeight);
+          const p = clamp(-rect.top / distance, 0, 1);
+          const maxX = Math.max(0, videoTrack.scrollWidth - document.querySelector(".video-viewport").clientWidth);
+          videoTrack.style.transform = "translate3d(" + (-maxX * p) + "px,0,0)";
+          videoProgress.style.transform = "scaleX(" + p + ")";
+        } else {
+          const maxX = Math.max(1, videoTrack.scrollWidth - videoTrack.clientWidth);
+          videoProgress.style.transform = "scaleX(" + (videoTrack.scrollLeft / maxX) + ")";
+        }
+        ticking = false;
+      };
+      const requestUpdate = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
+      };
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+      videoTrack.addEventListener("scroll", requestUpdate, { passive: true });
+      updateScroll();
+
+      if (!reduceMotion) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add("is-visible");
+          });
+        }, { threshold: .12 });
+        document.querySelectorAll(".scene").forEach(scene => revealObserver.observe(scene));
+
+        const processObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const index = processCards.indexOf(entry.target);
+              entry.target.style.transitionDelay = (index * 80) + "ms";
+              entry.target.classList.add("in");
+              processObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .18 });
+        processCards.forEach(card => processObserver.observe(card));
+      } else {
+        processCards.forEach(card => card.classList.add("in"));
+      }
+
+      if (finePointer && !reduceMotion) {
+        let pointerX = -20, pointerY = -20, dotX = -20, dotY = -20;
+        window.addEventListener("pointermove", event => {
+          pointerX = event.clientX;
+          pointerY = event.clientY;
+          cursorDot.classList.add("visible");
+        }, { passive: true });
+        window.addEventListener("pointerleave", () => cursorDot.classList.remove("visible"));
+        const follow = () => {
+          dotX += (pointerX - dotX) * .18;
+          dotY += (pointerY - dotY) * .18;
+          cursorDot.style.transform = "translate3d(" + dotX + "px," + dotY + "px,0) translate(-50%,-50%)";
+          requestAnimationFrame(follow);
+        };
+        requestAnimationFrame(follow);
+
+        subscribeButton.addEventListener("pointermove", event => {
+          const rect = subscribeButton.getBoundingClientRect();
+          const dx = (event.clientX - rect.left - rect.width / 2) * .12;
+          const dy = (event.clientY - rect.top - rect.height / 2) * .12;
+          subscribeButton.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
+        });
+        subscribeButton.addEventListener("pointerleave", () => { subscribeButton.style.transform = "translate3d(0,0,0)"; });
+      }
+    })();
+  </script>
+</body>
+</html>
